@@ -23,8 +23,21 @@ import {
   ShippingReturns,
   Terms,
   Privacy,
+  Warranty,
+  SizeGuide,
+  CareInstructions,
+  RefundPolicy,
   Account,
 } from './routes';
+import { OrderTracking } from './pages/OrderTracking';
+import {
+  AdminLogin,
+  AdminLayout,
+  AdminDashboard,
+  AdminOrders,
+  AdminUsers,
+  AdminProducts,
+} from './pages/Admin';
 import { ProductCardSkeleton } from '@/components/Skeletons';
 import styles from './App.module.css';
 
@@ -57,6 +70,16 @@ function App() {
                   }
                 >
                   <Routes>
+                    {/* Admin Routes */}
+                    <Route path="/admin/login" element={<AdminLogin />} />
+                    <Route path="/admin" element={<AdminLayout />}>
+                      <Route path="dashboard" element={<AdminDashboard />} />
+                      <Route path="orders" element={<AdminOrders />} />
+                      <Route path="products" element={<AdminProducts />} />
+                      <Route path="users" element={<AdminUsers />} />
+                    </Route>
+
+                    {/* Public Routes */}
                     <Route path="/" element={<Home />} />
                     <Route path="/product/:slug" element={<Product />} />
                     <Route path="/category/:slug" element={<Category />} />
@@ -66,6 +89,7 @@ function App() {
                     <Route path="/checkout" element={<Checkout />} />
                     <Route path="/wishlist" element={<Wishlist />} />
                     <Route path="/order-success" element={<OrderSuccess />} />
+                    <Route path="/order-tracking" element={<OrderTracking />} />
                     <Route path="/faq" element={<FAQ />} />
                     <Route path="/about" element={<About />} />
                     <Route path="/contact" element={<Contact />} />
@@ -75,6 +99,10 @@ function App() {
                     />
                     <Route path="/terms" element={<Terms />} />
                     <Route path="/privacy" element={<Privacy />} />
+                    <Route path="/warranty" element={<Warranty />} />
+                    <Route path="/size-guide" element={<SizeGuide />} />
+                    <Route path="/care-instructions" element={<CareInstructions />} />
+                    <Route path="/refund-policy" element={<RefundPolicy />} />
                     <Route path="/account" element={<Account />} />
                   </Routes>
                 </Suspense>

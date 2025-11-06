@@ -1,0 +1,2 @@
+export { SizeGuide } from './SizeGuide';
+

@@ -19,6 +19,14 @@ export function OrderSuccess() {
             your order details.
           </p>
           <div className={styles.actions}>
+            {orderId && (
+              <Link
+                to={`/order-tracking?id=${orderId}`}
+                className={styles.buttonSecondary}
+              >
+                Track Order
+              </Link>
+            )}
             <Link to="/" className={styles.button}>
               Continue Shopping
             </Link>

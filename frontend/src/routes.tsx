@@ -12,54 +12,17 @@ export const Wishlist = lazy(() => import('@/pages/Wishlist').then((m) => ({ def
 export const OrderSuccess = lazy(() => import('@/pages/OrderSuccess').then((m) => ({ default: m.OrderSuccess })));
 export const FAQ = lazy(() => import('@/pages/FAQ').then((m) => ({ default: m.FAQ })));
 
-// Simple static pages
-const About = () => (
-  <main style={{ padding: '4rem 0', minHeight: '100vh' }}>
-    <div className="container">
-      <h1>About Us</h1>
-      <p>About Aurora Jewel Co. content...</p>
-    </div>
-  </main>
-);
-
-const Contact = () => (
-  <main style={{ padding: '4rem 0', minHeight: '100vh' }}>
-    <div className="container">
-      <h1>Contact Us</h1>
-      <p>Contact information...</p>
-    </div>
-  </main>
-);
-
-const ShippingReturns = () => (
-  <main style={{ padding: '4rem 0', minHeight: '100vh' }}>
-    <div className="container">
-      <h1>Shipping & Returns</h1>
-      <p>Shipping and returns policy...</p>
-    </div>
-  </main>
-);
-
-const Terms = () => (
-  <main style={{ padding: '4rem 0', minHeight: '100vh' }}>
-    <div className="container">
-      <h1>Terms & Conditions</h1>
-      <p>Terms and conditions...</p>
-    </div>
-  </main>
-);
-
-const Privacy = () => (
-  <main style={{ padding: '4rem 0', minHeight: '100vh' }}>
-    <div className="container">
-      <h1>Privacy Policy</h1>
-      <p>Privacy policy...</p>
-    </div>
-  </main>
-);
+// Lazy load static pages
+export const About = lazy(() => import('@/pages/About').then((m) => ({ default: m.About })));
+export const Contact = lazy(() => import('@/pages/Contact').then((m) => ({ default: m.Contact })));
+export const ShippingReturns = lazy(() => import('@/pages/ShippingReturns').then((m) => ({ default: m.ShippingReturns })));
+export const Terms = lazy(() => import('@/pages/Terms').then((m) => ({ default: m.Terms })));
+export const Privacy = lazy(() => import('@/pages/Privacy').then((m) => ({ default: m.Privacy })));
+export const Warranty = lazy(() => import('@/pages/Warranty').then((m) => ({ default: m.Warranty })));
+export const SizeGuide = lazy(() => import('@/pages/SizeGuide').then((m) => ({ default: m.SizeGuide })));
+export const CareInstructions = lazy(() => import('@/pages/CareInstructions').then((m) => ({ default: m.CareInstructions })));
+export const RefundPolicy = lazy(() => import('@/pages/RefundPolicy').then((m) => ({ default: m.RefundPolicy })));
 
 // Lazy load Account page
 export const Account = lazy(() => import('@/pages/Account').then((m) => ({ default: m.Account })));
-
-export { About, Contact, ShippingReturns, Terms, Privacy };
 

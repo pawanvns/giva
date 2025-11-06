@@ -2,7 +2,7 @@
  * API service for making HTTP requests
  */
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = (import.meta as any).env?.VITE_API_URL || 'http://localhost:5000/api';
 
 export interface ApiError {
   message: string;
@@ -38,9 +38,9 @@ class ApiClient {
       console.error('Error reading token from localStorage:', error);
     }
 
-    const headers: HeadersInit = {
+    const headers: Record<string, string> = {
       'Content-Type': 'application/json',
-      ...options.headers,
+      ...(options.headers as Record<string, string>),
     };
 
     if (token) {
@@ -294,6 +294,8 @@ export interface BackendProduct {
 export const productAPI = {
   getProductBySlug: (slug: string): Promise<BackendProduct> =>
     api.get<BackendProduct>(`/products/${slug}`),
+  getProductById: (id: string): Promise<BackendProduct> =>
+    api.get<BackendProduct>(`/admin/products/${id}`),
   getProducts: (params?: {
     category?: string;
     collection?: string;
@@ -316,6 +318,116 @@ export const productAPI = {
     }
     return api.get(`/products?${queryParams.toString()}`);
   },
+};
+
+// Admin API
+export interface DashboardStats {
+  stats: {
+    totalOrders: number;
+    totalProducts: number;
+    totalUsers: number;
+    totalRevenue: number;
+    recentOrders: number;
+  };
+  ordersByStatus: Record<string, number>;
+  topProducts: Array<{
+    productId: string;
+    productTitle: string;
+    productSlug: string;
+    totalSold: number;
+    totalRevenue: number;
+  }>;
+  recentOrdersList: Order[];
+}
+
+export interface AdminUser {
+  _id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  role: 'user' | 'admin';
+  createdAt: string;
+}
+
+export const adminAPI = {
+  getDashboardStats: (): Promise<DashboardStats> => api.get<DashboardStats>('/admin/stats'),
+  getAllOrders: (params?: {
+    status?: string;
+    page?: number;
+    limit?: number;
+  }): Promise<{
+    orders: Order[];
+    page: number;
+    pages: number;
+    total: number;
+  }> => {
+    const queryParams = new URLSearchParams();
+    if (params) {
+      Object.entries(params).forEach(([key, value]) => {
+        if (value !== undefined) {
+          queryParams.append(key, String(value));
+        }
+      });
+    }
+    return api.get(`/admin/orders?${queryParams.toString()}`);
+  },
+  updateOrderStatus: (orderId: string, data: {
+    status?: string;
+    isPaid?: boolean;
+    isDelivered?: boolean;
+  }): Promise<Order> => api.put<Order>(`/admin/orders/${orderId}`, data),
+  getAllUsers: (params?: {
+    page?: number;
+    limit?: number;
+    role?: string;
+  }): Promise<{
+    users: AdminUser[];
+    page: number;
+    pages: number;
+    total: number;
+  }> => {
+    const queryParams = new URLSearchParams();
+    if (params) {
+      Object.entries(params).forEach(([key, value]) => {
+        if (value !== undefined) {
+          queryParams.append(key, String(value));
+        }
+      });
+    }
+    return api.get(`/admin/users?${queryParams.toString()}`);
+  },
+  updateUser: (userId: string, data: { role?: string }): Promise<AdminUser> =>
+    api.put<AdminUser>(`/admin/users/${userId}`, data),
+  deleteUser: (userId: string): Promise<{ message: string }> =>
+    api.delete(`/admin/users/${userId}`),
+  getAllProducts: (params?: {
+    page?: number;
+    limit?: number;
+    category?: string;
+    search?: string;
+  }): Promise<{
+    products: BackendProduct[];
+    page: number;
+    pages: number;
+    total: number;
+  }> => {
+    const queryParams = new URLSearchParams();
+    if (params) {
+      Object.entries(params).forEach(([key, value]) => {
+        if (value !== undefined) {
+          queryParams.append(key, String(value));
+        }
+      });
+    }
+    return api.get(`/admin/products?${queryParams.toString()}`);
+  },
+  getProductById: (id: string): Promise<BackendProduct> =>
+    api.get<BackendProduct>(`/admin/products/${id}`),
+  createProduct: (data: any): Promise<BackendProduct> => api.post<BackendProduct>('/admin/products', data),
+  updateProduct: (productId: string, data: any): Promise<BackendProduct> =>
+    api.put<BackendProduct>(`/admin/products/${productId}`, data),
+  deleteProduct: (productId: string): Promise<{ message: string }> =>
+    api.delete(`/admin/products/${productId}`),
 };
 
 export const orderAPI = {

@@ -1,0 +1,130 @@
+.terms {
+  padding: var(--spacing-8) 0;
+  min-height: calc(100vh - var(--header-height) - var(--footer-height));
+  background: var(--color-background-alt);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: var(--spacing-8);
+}
+
+.title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin-bottom: var(--spacing-2);
+}
+
+.subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-4);
+}
+
+.lastUpdated {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+  font-style: italic;
+}
+
+.content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.section {
+  margin-bottom: var(--spacing-8);
+}
+
+.sectionTitle {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin-bottom: var(--spacing-4);
+}
+
+.card {
+  background: white;
+  padding: var(--spacing-6);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-gray-200);
+}
+
+.cardTitle {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin-top: var(--spacing-4);
+  margin-bottom: var(--spacing-3);
+}
+
+.cardTitle:first-child {
+  margin-top: 0;
+}
+
+.list {
+  list-style: disc;
+  padding-left: var(--spacing-6);
+  margin: var(--spacing-4) 0;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+.list li {
+  margin-bottom: var(--spacing-2);
+}
+
+.list li strong {
+  color: var(--color-text);
+}
+
+.card a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: var(--font-weight-medium);
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
+
+.contactInfo {
+  margin-top: var(--spacing-4);
+}
+
+.contactInfo p {
+  margin-bottom: var(--spacing-3);
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+.contactInfo a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: var(--font-weight-medium);
+}
+
+.contactInfo a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .terms {
+    padding: var(--spacing-4) 0;
+  }
+
+  .title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .subtitle {
+    font-size: var(--font-size-base);
+  }
+
+  .card {
+    padding: var(--spacing-4);
+  }
+}
+
