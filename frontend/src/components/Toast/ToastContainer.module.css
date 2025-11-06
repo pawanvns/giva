@@ -1,0 +1,22 @@
+.container {
+  position: fixed;
+  top: var(--spacing-4);
+  right: var(--spacing-4);
+  z-index: var(--z-tooltip);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  pointer-events: none;
+}
+
+.container > * {
+  pointer-events: auto;
+}
+
+@media (max-width: 640px) {
+  .container {
+    left: var(--spacing-4);
+    right: var(--spacing-4);
+  }
+}
+

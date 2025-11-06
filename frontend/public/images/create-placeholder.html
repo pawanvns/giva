@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Placeholder Image Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    .placeholder {
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+      border: 2px dashed #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      font-size: 18px;
+      margin: 20px 0;
+      border-radius: 8px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #f59e0b;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover {
+      background: #d97706;
+    }
+  </style>
+</head>
+<body>
+  <h1>Placeholder Image Generator</h1>
+  <p>Use this tool to create simple placeholder images for development.</p>
+  
+  <div class="placeholder" id="preview">
+    Product Image<br>
+    800 x 800
+  </div>
+  
+  <div>
+    <button onclick="downloadPlaceholder('products', 800, 800)">Download Product Placeholder</button>
+    <button onclick="downloadPlaceholder('categories', 1200, 800)">Download Category Placeholder</button>
+    <button onclick="downloadPlaceholder('banners', 1920, 600)">Download Banner Placeholder</button>
+  </div>
+  
+  <script>
+    function downloadPlaceholder(type, width, height) {
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      
+      // Gradient background
+      const gradient = ctx.createLinearGradient(0, 0, width, height);
+      gradient.addColorStop(0, '#f5f5f5');
+      gradient.addColorStop(1, '#e0e0e0');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, width, height);
+      
+      // Border
+      ctx.strokeStyle = '#ccc';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([10, 5]);
+      ctx.strokeRect(10, 10, width - 20, height - 20);
+      
+      // Text
+      ctx.fillStyle = '#999';
+      ctx.font = '24px Arial';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${type.charAt(0).toUpperCase() + type.slice(1)} Image`, width / 2, height / 2 - 20);
+      ctx.font = '16px Arial';
+      ctx.fillText(`${width} x ${height}`, width / 2, height / 2 + 20);
+      
+      // Download
+      canvas.toBlob(function(blob) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `placeholder-${type}-${width}x${height}.png`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    }
+  </script>
+</body>
+</html>
+

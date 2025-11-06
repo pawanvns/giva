@@ -1,0 +1,43 @@
+[
+  {
+    "id": "banner-1",
+    "title": "New Collection Arrived",
+    "subtitle": "Discover our latest designs",
+    "image": "/images/banners/banner-1.jpg",
+    "link": "/collections/trending-now",
+    "cta": "Shop Now"
+  },
+  {
+    "id": "banner-2",
+    "title": "Festival Sale",
+    "subtitle": "Up to 50% Off on Selected Items",
+    "image": "/images/banners/banner-2.jpg",
+    "link": "/collections/budget-friendly",
+    "cta": "Explore Deals"
+  },
+  {
+    "id": "banner-3",
+    "title": "Wedding Collection",
+    "subtitle": "Make your special day unforgettable",
+    "image": "/images/banners/banner-3.jpg",
+    "link": "/collections/wedding",
+    "cta": "View Collection"
+  },
+  {
+    "id": "banner-4",
+    "title": "Free Shipping",
+    "subtitle": "On orders above ₹1999",
+    "image": "/images/banners/banner-4.jpg",
+    "link": "/",
+    "cta": "Shop Now"
+  },
+  {
+    "id": "banner-5",
+    "title": "Men's Premium",
+    "subtitle": "Sophisticated designs for the modern man",
+    "image": "/images/banners/banner-5.jpg",
+    "link": "/collections/mens-premium",
+    "cta": "Explore"
+  }
+]
+

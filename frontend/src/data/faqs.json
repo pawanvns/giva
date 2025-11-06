@@ -1,0 +1,51 @@
+[
+  {
+    "id": "faq-1",
+    "question": "What materials are used in your jewelry?",
+    "answer": "We use 925 sterling silver, gold-plated, and rose-plated materials. All our jewelry is hypoallergenic and tarnish-resistant.",
+    "category": "general"
+  },
+  {
+    "id": "faq-2",
+    "question": "Do you offer international shipping?",
+    "answer": "Currently, we ship within India. International shipping options will be available soon.",
+    "category": "shipping"
+  },
+  {
+    "id": "faq-3",
+    "question": "What is your return policy?",
+    "answer": "We offer a 30-day return policy. Items must be unused and in original packaging. Please refer to our Returns & Exchanges page for details.",
+    "category": "returns"
+  },
+  {
+    "id": "faq-4",
+    "question": "How do I care for my jewelry?",
+    "answer": "Store your jewelry in a dry place, avoid contact with water and chemicals, and clean with a soft cloth. Detailed care instructions are provided with each purchase.",
+    "category": "care"
+  },
+  {
+    "id": "faq-5",
+    "question": "What warranty do you provide?",
+    "answer": "We offer a 6-month warranty against manufacturing defects. This covers issues like stone falling out or metal defects.",
+    "category": "warranty"
+  },
+  {
+    "id": "faq-6",
+    "question": "How long does shipping take?",
+    "answer": "Standard shipping takes 3-5 business days. Express shipping (2-3 days) is available for select pincodes. Delivery estimates are shown during checkout.",
+    "category": "shipping"
+  },
+  {
+    "id": "faq-7",
+    "question": "Can I customize my jewelry?",
+    "answer": "Currently, we offer standard sizes and designs. Customization options will be available in the future.",
+    "category": "general"
+  },
+  {
+    "id": "faq-8",
+    "question": "Do you offer gift wrapping?",
+    "answer": "Yes, we offer complimentary gift wrapping for all orders. You can add a gift message during checkout.",
+    "category": "general"
+  }
+]
+

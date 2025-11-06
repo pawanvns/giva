@@ -1,0 +1,32 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-1) var(--spacing-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+
+.new {
+  background-color: var(--color-emerald-100);
+  color: var(--color-emerald-700);
+}
+
+.bestseller {
+  background-color: var(--color-gold-100);
+  color: var(--color-gold-800);
+}
+
+.trending {
+  background-color: var(--color-rose-100);
+  color: var(--color-rose-700);
+}
+
+.limited {
+  background-color: var(--color-gray-900);
+  color: var(--color-background);
+}
+

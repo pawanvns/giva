@@ -1,0 +1,2 @@
+export { PincodeChecker } from './PincodeChecker';
+

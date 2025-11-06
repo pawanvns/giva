@@ -1,0 +1,51 @@
+[
+  {
+    "id": "col-1",
+    "slug": "minimal-daily",
+    "name": "Minimal Daily",
+    "description": "Subtle elegance for everyday wear",
+    "image": "/images/collections/minimal-daily.jpg",
+    "products": []
+  },
+  {
+    "id": "col-2",
+    "slug": "office-chic",
+    "name": "Office Chic",
+    "description": "Professional pieces for the modern workplace",
+    "image": "/images/collections/office-chic.jpg",
+    "products": []
+  },
+  {
+    "id": "col-3",
+    "slug": "wedding",
+    "name": "Wedding Collection",
+    "description": "Timeless pieces for your special day",
+    "image": "/images/collections/wedding.jpg",
+    "products": []
+  },
+  {
+    "id": "col-4",
+    "slug": "mens-premium",
+    "name": "Men's Premium",
+    "description": "Sophisticated designs for the modern gentleman",
+    "image": "/images/collections/mens-premium.jpg",
+    "products": []
+  },
+  {
+    "id": "col-5",
+    "slug": "budget-friendly",
+    "name": "Under ₹1999",
+    "description": "Beautiful jewelry that fits your budget",
+    "image": "/images/collections/budget-friendly.jpg",
+    "products": []
+  },
+  {
+    "id": "col-6",
+    "slug": "trending-now",
+    "name": "Trending Now",
+    "description": "The most popular pieces this season",
+    "image": "/images/collections/trending-now.jpg",
+    "products": []
+  }
+]
+

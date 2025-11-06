@@ -1,0 +1,45 @@
+.rating {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+}
+
+.star {
+  color: var(--color-gold-400);
+  font-size: 1em;
+  line-height: 1;
+}
+
+.star.empty {
+  color: var(--color-gray-300);
+}
+
+.star.half {
+  background: linear-gradient(
+    90deg,
+    var(--color-gold-400) 50%,
+    var(--color-gray-300) 50%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.count {
+  font-size: 0.9em;
+  color: var(--color-text-secondary);
+}
+
+.size-sm .star {
+  font-size: 0.875em;
+}
+
+.size-sm .count {
+  font-size: 0.8em;
+}
+

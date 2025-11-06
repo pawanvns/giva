@@ -1,0 +1,36 @@
+.price {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  flex-wrap: wrap;
+}
+
+.current {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.mrp {
+  font-size: 0.9em;
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.discount {
+  font-size: 0.85em;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-success);
+}
+
+.size-sm .current {
+  font-size: var(--font-size-sm);
+}
+
+.size-md .current {
+  font-size: var(--font-size-lg);
+}
+
+.size-lg .current {
+  font-size: var(--font-size-2xl);
+}
+

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "cat-1",
+    "slug": "rings",
+    "name": "Rings",
+    "description": "Elegant rings for every occasion",
+    "image": "/images/categories/rings.jpg",
+    "parentId": null
+  },
+  {
+    "id": "cat-2",
+    "slug": "earrings",
+    "name": "Earrings",
+    "description": "Beautiful earrings to complement your style",
+    "image": "/images/categories/earrings.jpg",
+    "parentId": null
+  },
+  {
+    "id": "cat-3",
+    "slug": "necklaces",
+    "name": "Necklaces",
+    "description": "Stunning necklaces and pendants",
+    "image": "/images/categories/necklaces.jpg",
+    "parentId": null
+  },
+  {
+    "id": "cat-4",
+    "slug": "bracelets",
+    "name": "Bracelets",
+    "description": "Charming bracelets and bangles",
+    "image": "/images/categories/bracelets.jpg",
+    "parentId": null
+  },
+  {
+    "id": "cat-5",
+    "slug": "mens",
+    "name": "Men's Collection",
+    "description": "Sophisticated jewelry for men",
+    "image": "/images/categories/mens.jpg",
+    "parentId": null
+  },
+  {
+    "id": "cat-6",
+    "slug": "gifts",
+    "name": "Gifts",
+    "description": "Perfect gifts for your loved ones",
+    "image": "/images/categories/gifts.jpg",
+    "parentId": null
+  },
+  {
+    "id": "cat-1-1",
+    "slug": "engagement-rings",
+    "name": "Engagement Rings",
+    "description": "Symbols of eternal love",
+    "parentId": "cat-1"
+  },
+  {
+    "id": "cat-1-2",
+    "slug": "wedding-rings",
+    "name": "Wedding Rings",
+    "description": "Timeless wedding bands",
+    "parentId": "cat-1"
+  },
+  {
+    "id": "cat-1-3",
+    "slug": "fashion-rings",
+    "name": "Fashion Rings",
+    "description": "Trendy and stylish rings",
+    "parentId": "cat-1"
+  },
+  {
+    "id": "cat-2-1",
+    "slug": "stud-earrings",
+    "name": "Stud Earrings",
+    "description": "Classic stud designs",
+    "parentId": "cat-2"
+  },
+  {
+    "id": "cat-2-2",
+    "slug": "hoop-earrings",
+    "name": "Hoop Earrings",
+    "description": "Elegant hoop designs",
+    "parentId": "cat-2"
+  },
+  {
+    "id": "cat-2-3",
+    "slug": "drop-earrings",
+    "name": "Drop Earrings",
+    "description": "Dramatic drop styles",
+    "parentId": "cat-2"
+  }
+]
+

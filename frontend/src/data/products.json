@@ -1,0 +1,207 @@
+[
+  {
+    "id": "prod-1",
+    "slug": "elegant-silver-ring-01",
+    "title": "Elegant Silver Solitaire Ring",
+    "subtitle": "925 Sterling Silver",
+    "description": "A timeless solitaire ring crafted in 925 sterling silver. Perfect for daily wear or special occasions.",
+    "category": "rings",
+    "collections": ["minimal-daily", "trending-now"],
+    "price": 1299,
+    "mrp": 1999,
+    "discountPercent": 35,
+    "rating": 4.5,
+    "reviewsCount": 128,
+    "images": ["/images/products/rings-01-1.jpg", "/images/products/rings-01-2.jpg"],
+    "options": {
+      "size": ["Small", "Medium", "Large"],
+      "finish": ["silver", "gold", "rose"]
+    },
+    "stock": 25,
+    "badges": ["bestseller"]
+  },
+  {
+    "id": "prod-2",
+    "slug": "vintage-gold-ring-02",
+    "title": "Vintage Gold Plated Ring",
+    "subtitle": "Classic Design",
+    "description": "A vintage-inspired ring with intricate detailing. Gold-plated for lasting shine.",
+    "category": "rings",
+    "collections": ["office-chic"],
+    "price": 1599,
+    "mrp": 2499,
+    "discountPercent": 36,
+    "rating": 4.3,
+    "reviewsCount": 89,
+    "images": ["/images/products/rings-02-1.jpg", "/images/products/rings-02-2.jpg"],
+    "options": {
+      "size": ["Small", "Medium", "Large"],
+      "finish": ["gold", "rose"]
+    },
+    "stock": 18,
+    "badges": ["new"]
+  },
+  {
+    "id": "prod-3",
+    "slug": "pearl-stud-earrings-01",
+    "title": "Pearl Stud Earrings",
+    "subtitle": "Classic Elegance",
+    "description": "Timeless pearl stud earrings that add sophistication to any outfit.",
+    "category": "earrings",
+    "collections": ["minimal-daily", "office-chic"],
+    "price": 899,
+    "mrp": 1499,
+    "discountPercent": 40,
+    "rating": 4.7,
+    "reviewsCount": 256,
+    "images": ["/images/products/earrings-01-1.jpg", "/images/products/earrings-01-2.jpg"],
+    "options": {
+      "finish": ["silver", "gold"]
+    },
+    "stock": 42,
+    "badges": ["bestseller", "trending"]
+  },
+  {
+    "id": "prod-4",
+    "slug": "hoop-earrings-gold-02",
+    "title": "Gold Hoop Earrings",
+    "subtitle": "Medium Size",
+    "description": "Versatile gold-plated hoop earrings perfect for any occasion.",
+    "category": "earrings",
+    "collections": ["trending-now"],
+    "price": 1199,
+    "mrp": 1799,
+    "discountPercent": 33,
+    "rating": 4.4,
+    "reviewsCount": 167,
+    "images": ["/images/products/earrings-02-1.jpg"],
+    "options": {
+      "finish": ["gold", "rose"]
+    },
+    "stock": 30,
+    "badges": ["trending"]
+  },
+  {
+    "id": "prod-5",
+    "slug": "pendant-necklace-silver-01",
+    "title": "Silver Pendant Necklace",
+    "subtitle": "Minimalist Design",
+    "description": "A delicate silver pendant necklace with a minimalist design. Perfect for everyday elegance.",
+    "category": "necklaces",
+    "collections": ["minimal-daily"],
+    "price": 1499,
+    "mrp": 2299,
+    "discountPercent": 35,
+    "rating": 4.6,
+    "reviewsCount": 203,
+    "images": ["/images/products/necklaces-01-1.jpg", "/images/products/necklaces-01-2.jpg"],
+    "options": {
+      "finish": ["silver", "gold"]
+    },
+    "stock": 22,
+    "badges": ["bestseller"]
+  },
+  {
+    "id": "prod-6",
+    "slug": "layered-necklace-gold-02",
+    "title": "Layered Gold Necklace",
+    "subtitle": "Statement Piece",
+    "description": "A stunning layered necklace in gold-plated finish. Makes a bold statement.",
+    "category": "necklaces",
+    "collections": ["office-chic", "trending-now"],
+    "price": 2199,
+    "mrp": 3299,
+    "discountPercent": 33,
+    "rating": 4.5,
+    "reviewsCount": 145,
+    "images": ["/images/products/necklaces-02-1.jpg"],
+    "options": {
+      "finish": ["gold", "rose"]
+    },
+    "stock": 15,
+    "badges": ["new"]
+  },
+  {
+    "id": "prod-7",
+    "slug": "charm-bracelet-silver-01",
+    "title": "Silver Charm Bracelet",
+    "subtitle": "Adjustable",
+    "description": "A beautiful charm bracelet with adjustable length. Crafted in sterling silver.",
+    "category": "bracelets",
+    "collections": ["minimal-daily"],
+    "price": 1799,
+    "mrp": 2699,
+    "discountPercent": 33,
+    "rating": 4.4,
+    "reviewsCount": 112,
+    "images": ["/images/products/bracelets-01-1.jpg", "/images/products/bracelets-01-2.jpg"],
+    "options": {
+      "size": ["Small", "Medium", "Large"],
+      "finish": ["silver"]
+    },
+    "stock": 28,
+    "badges": []
+  },
+  {
+    "id": "prod-8",
+    "slug": "bangle-set-gold-02",
+    "title": "Gold Bangle Set",
+    "subtitle": "Set of 3",
+    "description": "A set of three gold-plated bangles. Mix and match or wear together.",
+    "category": "bracelets",
+    "collections": ["trending-now"],
+    "price": 2499,
+    "mrp": 3999,
+    "discountPercent": 38,
+    "rating": 4.6,
+    "reviewsCount": 198,
+    "images": ["/images/products/bracelets-02-1.jpg"],
+    "options": {
+      "finish": ["gold", "rose"]
+    },
+    "stock": 20,
+    "badges": ["bestseller"]
+  },
+  {
+    "id": "prod-9",
+    "slug": "mens-signet-ring-01",
+    "title": "Men's Signet Ring",
+    "subtitle": "925 Silver",
+    "description": "A classic signet ring for men. Bold and masculine design in sterling silver.",
+    "category": "mens",
+    "collections": ["mens-premium"],
+    "price": 1999,
+    "mrp": 2999,
+    "discountPercent": 33,
+    "rating": 4.5,
+    "reviewsCount": 87,
+    "images": ["/images/products/rings-03-1.jpg"],
+    "options": {
+      "size": ["Medium", "Large"],
+      "finish": ["silver", "gold"]
+    },
+    "stock": 12,
+    "badges": ["new"]
+  },
+  {
+    "id": "prod-10",
+    "slug": "mens-chain-necklace-02",
+    "title": "Men's Chain Necklace",
+    "subtitle": "Gold Plated",
+    "description": "A sophisticated chain necklace for men. Perfect for formal and casual wear.",
+    "category": "mens",
+    "collections": ["mens-premium"],
+    "price": 2799,
+    "mrp": 4299,
+    "discountPercent": 35,
+    "rating": 4.7,
+    "reviewsCount": 134,
+    "images": ["/images/products/necklaces-03-1.jpg"],
+    "options": {
+      "size": ["Medium", "Large"],
+      "finish": ["gold"]
+    },
+    "stock": 18,
+    "badges": ["bestseller"]
+  }
+]
