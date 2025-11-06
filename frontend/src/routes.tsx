@@ -58,14 +58,8 @@ const Privacy = () => (
   </main>
 );
 
-const Account = () => (
-  <main style={{ padding: '4rem 0', minHeight: '100vh' }}>
-    <div className="container">
-      <h1>My Account</h1>
-      <p>Account dashboard (mock)...</p>
-    </div>
-  </main>
-);
+// Lazy load Account page
+export const Account = lazy(() => import('@/pages/Account').then((m) => ({ default: m.Account })));
 
-export { About, Contact, ShippingReturns, Terms, Privacy, Account };
+export { About, Contact, ShippingReturns, Terms, Privacy };
 

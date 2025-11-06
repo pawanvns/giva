@@ -17,14 +17,22 @@ import faqRoutes from './routes/faqRoutes.js';
 // Load environment variables
 dotenv.config();
 
-// Connect to MongoDB
-connectDB();
-
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Connect to MongoDB (non-blocking - don't block server startup)
+connectDB().catch((err) => {
+  console.error('Failed to connect to database:', err);
+  console.log('Server will continue but database operations will fail until MongoDB is connected.');
+});
+
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -47,7 +55,10 @@ app.use(errorHandler);
 
 // Start server
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-  console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
+  console.log(`\n🚀 Server running on port ${PORT}`);
+  console.log(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
+  console.log(`📡 API Health: http://localhost:${PORT}/api/health`);
+  console.log(`👤 Auth Endpoint: http://localhost:${PORT}/api/users/register`);
+  console.log(`\n✅ Backend is ready to accept requests!\n`);
 });
 

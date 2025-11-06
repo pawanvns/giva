@@ -1,17 +1,23 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '@/features/cart';
+import { useAuth } from '@/features/auth';
+import { useToast } from '@/features/toast';
 import { formatCurrency } from '@/lib/currency';
 import { productsData } from '@/data/products';
+import { orderAPI, productAPI, ApiError, authAPI } from '@/lib/api';
 import styles from './Checkout.module.css';
 
 export function Checkout() {
   const navigate = useNavigate();
   const { items, getTotalPrice, clearCart } = useCart();
+  const { isAuthenticated, user } = useAuth();
+  const { showToast } = useToast();
+  const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
+    name: user?.name || '',
+    email: user?.email || '',
+    phone: user?.phone || '',
     address: '',
     city: '',
     state: '',
@@ -25,11 +31,102 @@ export function Checkout() {
   const discount = subtotal >= 1500 ? subtotal * 0.1 : 0;
   const total = subtotal - discount + shipping;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Load user's default address if authenticated
+  useEffect(() => {
+    if (isAuthenticated && user) {
+      const loadUserAddress = async () => {
+        try {
+          const profile = await authAPI.getProfile();
+          if (profile.addresses && profile.addresses.length > 0) {
+            const defaultAddress = profile.addresses.find((addr) => addr.isDefault) || profile.addresses[0];
+            if (defaultAddress) {
+              setFormData((prev) => ({
+                ...prev,
+                name: defaultAddress.name,
+                phone: defaultAddress.phone,
+                address: defaultAddress.address,
+                city: defaultAddress.city,
+                state: defaultAddress.state,
+                pincode: defaultAddress.pincode,
+              }));
+            }
+          }
+        } catch (error) {
+          console.error('Error loading user address:', error);
+        }
+      };
+      loadUserAddress();
+    }
+  }, [isAuthenticated, user]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const orderId = Math.random().toString(36).substring(7);
-    clearCart();
-    navigate(`/order-success?orderId=${orderId}`);
+    setIsLoading(true);
+
+    try {
+      // If user is authenticated, use their info, otherwise use form data
+      const shippingAddress = {
+        name: formData.name,
+        phone: formData.phone,
+        address: formData.address,
+        city: formData.city,
+        state: formData.state,
+        pincode: formData.pincode,
+      };
+
+      // Fetch products from backend to get MongoDB _id for each cart item
+      const orderItems = await Promise.all(
+        items.map(async (item) => {
+          // Find product in local data to get slug
+          const localProduct = productsData.find((p) => p.id === item.productId);
+          if (!localProduct) {
+            throw new Error(`Product not found: ${item.productId}`);
+          }
+
+          // Fetch product from backend to get MongoDB _id
+          const backendProduct = await productAPI.getProductBySlug(localProduct.slug);
+
+          return {
+            product: backendProduct._id, // MongoDB _id
+            quantity: item.quantity,
+            price: localProduct.price, // Use price from local data
+            selectedOptions: item.selectedOptions || {},
+          };
+        })
+      );
+
+      // Create order in database
+      const order = await orderAPI.createOrder({
+        orderItems,
+        shippingAddress,
+        paymentMethod: formData.paymentMethod,
+        subtotal,
+        discount,
+        shippingPrice: shipping,
+        totalPrice: total,
+      });
+
+      clearCart();
+      showToast('Order placed successfully!', 'success');
+      navigate(`/order-success?orderId=${order._id}`);
+    } catch (error) {
+      console.error('Error placing order:', error);
+      const apiError = error as ApiError;
+      let errorMessage = 'Failed to place order. Please try again.';
+
+      if (apiError.message) {
+        errorMessage = apiError.message;
+      } else if (apiError.status === 401) {
+        errorMessage = 'Please sign in to place an order.';
+        navigate('/');
+      } else if (apiError.status === 0) {
+        errorMessage = 'Cannot connect to server. Please check if the backend is running.';
+      }
+
+      showToast(errorMessage, 'error');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   if (items.length === 0) {
@@ -237,8 +334,12 @@ export function Checkout() {
                 <span>Total</span>
                 <span>{formatCurrency(total)}</span>
               </div>
-              <button type="submit" className={styles.placeOrderBtn}>
-                Place Order
+              <button
+                type="submit"
+                className={styles.placeOrderBtn}
+                disabled={isLoading}
+              >
+                {isLoading ? 'Placing Order...' : 'Place Order'}
               </button>
             </aside>
           </div>

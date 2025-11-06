@@ -16,6 +16,7 @@ export function Home() {
     .filter((p) => p.price < 1999)
     .slice(0, 8);
 
+
   return (
     <main className={styles.home}>
       {/* Hero Carousel */}
@@ -27,8 +28,16 @@ export function Home() {
                 src={banner.image}
                 alt={banner.title}
                 className={styles.bannerImage}
+                loading="eager"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = '/images/placeholder.jpg';
+                  const target = e.target as HTMLImageElement;
+                  console.error('Failed to load banner image:', banner.image);
+                  if (!target.src.includes('placeholder.svg')) {
+                    target.src = '/images/placeholder.svg';
+                  }
+                }}
+                onLoad={() => {
+                  console.log('Banner image loaded:', banner.image);
                 }}
               />
               <div className={styles.bannerContent}>
@@ -60,11 +69,20 @@ export function Home() {
               >
                 <div className={styles.categoryImage}>
                   <img
-                    src={category.image || '/images/placeholder.jpg'}
+                    src={category.image || '/images/placeholder.svg'}
                     alt={category.name}
+                    loading="lazy"
+                    key={category.image} // Force re-render if image changes
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src =
-                        '/images/placeholder.jpg';
+                      const target = e.target as HTMLImageElement;
+                      console.error('Failed to load category image:', category.image, 'for', category.name);
+                      console.error('Current src:', target.src);
+                      if (!target.src.includes('placeholder')) {
+                        target.src = '/images/placeholder.svg';
+                      }
+                    }}
+                    onLoad={() => {
+                      console.log('✓ Category image loaded:', category.image, 'for', category.name);
                     }}
                   />
                 </div>
@@ -90,9 +108,12 @@ export function Home() {
                   src={collection.image}
                   alt={collection.name}
                   className={styles.collectionImage}
+                  loading="lazy"
                   onError={(e) => {
-                    (e.target as HTMLImageElement).src =
-                      '/images/placeholder.jpg';
+                    const target = e.target as HTMLImageElement;
+                    if (!target.src.includes('placeholder.svg')) {
+                      target.src = '/images/placeholder.svg';
+                    }
                   }}
                 />
                 <div className={styles.collectionContent}>

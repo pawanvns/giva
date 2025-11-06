@@ -2,8 +2,10 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '@/features/cart';
 import { useWishlist } from '@/features/wishlist';
+import { useAuth } from '@/features/auth';
 import { SearchAutocomplete } from '@/components/SearchAutocomplete';
 import { Drawer } from '@/components/Drawer';
+import { AuthModal } from '@/components/Auth';
 import { Nav } from '../Nav';
 import { MegaMenu } from '../MegaMenu';
 import { productsData } from '@/data/products';
@@ -18,6 +20,7 @@ export function Header() {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const { getTotalItems } = useCart();
   const { items: wishlistItems } = useWishlist();
+  const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -83,13 +86,33 @@ export function Header() {
 
               {/* Actions */}
               <div className={styles.actions}>
-                <button
-                  className={styles.iconBtn}
-                  onClick={() => setIsAuthOpen(true)}
-                  aria-label="Account"
-                >
-                  👤
-                </button>
+                {isAuthenticated ? (
+                  <div className={styles.userMenu}>
+                    <Link
+                      to="/account"
+                      className={styles.userBtn}
+                      aria-label="Account"
+                    >
+                      <span className={styles.userIcon}>👤</span>
+                      <span className={styles.userName}>{user?.name}</span>
+                    </Link>
+                    <button
+                      className={styles.logoutBtn}
+                      onClick={logout}
+                      aria-label="Logout"
+                    >
+                      Logout
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    className={styles.iconBtn}
+                    onClick={() => setIsAuthOpen(true)}
+                    aria-label="Sign In"
+                  >
+                    👤
+                  </button>
+                )}
                 <Link
                   to="/wishlist"
                   className={styles.iconBtn}
@@ -151,21 +174,10 @@ export function Header() {
       </Drawer>
 
       {/* Auth Modal */}
-      {isAuthOpen && (
-        <div className={styles.authModal}>
-          <div className={styles.authContent}>
-            <button
-              className={styles.closeAuth}
-              onClick={() => setIsAuthOpen(false)}
-              aria-label="Close"
-            >
-              ×
-            </button>
-            <h2>Sign In / Sign Up</h2>
-            <p>Auth functionality coming soon...</p>
-          </div>
-        </div>
-      )}
+      <AuthModal
+        isOpen={isAuthOpen}
+        onClose={() => setIsAuthOpen(false)}
+      />
     </>
   );
 }

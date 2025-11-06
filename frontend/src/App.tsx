@@ -6,6 +6,7 @@ import { ToastContainer } from '@/components/Toast';
 import { CartProvider } from '@/features/cart';
 import { WishlistProvider } from '@/features/wishlist';
 import { ToastProvider } from '@/features/toast';
+import { AuthProvider } from '@/features/auth';
 import {
   Home,
   Product,
@@ -31,9 +32,10 @@ function App() {
   return (
     <BrowserRouter>
       <ToastProvider>
-        <CartProvider>
-          <WishlistProvider>
-            <div className={styles.app}>
+        <AuthProvider>
+          <CartProvider>
+            <WishlistProvider>
+              <div className={styles.app}>
               <Header />
               <main className={styles.main}>
                 <Suspense
@@ -80,8 +82,9 @@ function App() {
               <Footer />
               <ToastContainer />
             </div>
-          </WishlistProvider>
-        </CartProvider>
+            </WishlistProvider>
+          </CartProvider>
+        </AuthProvider>
       </ToastProvider>
     </BrowserRouter>
   );

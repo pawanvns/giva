@@ -148,14 +148,71 @@
   position: relative;
 }
 
-.closeAuth {
-  position: absolute;
-  top: var(--spacing-4);
-  right: var(--spacing-4);
-  font-size: var(--font-size-2xl);
-  background: none;
-  color: var(--color-text-muted);
-  padding: var(--spacing-1);
+.userMenu {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.userBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  text-decoration: none;
+  color: var(--color-text);
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+
+.userBtn:hover {
+  background: var(--color-gray-100);
+}
+
+.userIcon {
+  font-size: var(--font-size-lg);
+}
+
+.userName {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logoutBtn {
+  padding: var(--spacing-2) var(--spacing-4);
+  background: var(--color-gray-100);
+  color: var(--color-text);
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.logoutBtn:hover {
+  background: var(--color-gray-200);
+  border-color: var(--color-gray-400);
+}
+
+@media (max-width: 768px) {
+  .userMenu {
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .userName {
+    display: none;
+  }
+
+  .logoutBtn {
+    padding: var(--spacing-1) var(--spacing-2);
+    font-size: var(--font-size-xs);
+  }
 }
 
 @media (min-width: 768px) {

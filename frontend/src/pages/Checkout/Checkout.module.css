@@ -137,8 +137,13 @@
   transition: background var(--transition-fast);
 }
 
-.placeOrderBtn:hover {
+.placeOrderBtn:hover:not(:disabled) {
   background: var(--color-primary-hover);
+}
+
+.placeOrderBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 @media (min-width: 1024px) {
