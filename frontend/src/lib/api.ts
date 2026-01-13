@@ -166,6 +166,21 @@ export interface UserProfile {
     pincode: string;
     isDefault: boolean;
   }>;
+  preferences?: {
+    notifications?: {
+      email?: boolean;
+      sms?: boolean;
+      orderUpdates?: boolean;
+      promotions?: boolean;
+      newsletters?: boolean;
+    };
+    privacy?: {
+      profileVisibility?: 'public' | 'private';
+      showEmail?: boolean;
+      showPhone?: boolean;
+      dataSharing?: boolean;
+    };
+  };
 }
 
 // Auth API
@@ -187,6 +202,22 @@ export const authAPI = {
     email?: string;
     phone?: string;
     password?: string;
+    currentPassword?: string;
+    preferences?: {
+      notifications?: {
+        email?: boolean;
+        sms?: boolean;
+        orderUpdates?: boolean;
+        promotions?: boolean;
+        newsletters?: boolean;
+      };
+      privacy?: {
+        profileVisibility?: 'public' | 'private';
+        showEmail?: boolean;
+        showPhone?: boolean;
+        dataSharing?: boolean;
+      };
+    };
   }): Promise<AuthResponse> => api.put<AuthResponse>('/users/profile', data),
 
   addAddress: (data: {
@@ -318,6 +349,79 @@ export const productAPI = {
     }
     return api.get(`/products?${queryParams.toString()}`);
   },
+};
+
+// Review API
+export interface Review {
+  _id: string;
+  product: string;
+  user: {
+    _id: string;
+    name: string;
+    email: string;
+  };
+  rating: number;
+  title?: string;
+  comment: string;
+  verifiedPurchase: boolean;
+  helpful: number;
+  images?: string[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export const reviewAPI = {
+  getProductReviews: (
+    productId: string,
+    params?: {
+      page?: number;
+      limit?: number;
+      sort?: 'newest' | 'oldest' | 'helpful' | 'ratingHigh' | 'ratingLow';
+    }
+  ): Promise<{
+    reviews: Review[];
+    page: number;
+    pages: number;
+    total: number;
+  }> => {
+    const queryParams = new URLSearchParams();
+    if (params) {
+      Object.entries(params).forEach(([key, value]) => {
+        if (value !== undefined) {
+          queryParams.append(key, String(value));
+        }
+      });
+    }
+    return api.get(`/reviews/product/${productId}?${queryParams.toString()}`);
+  },
+  createReview: (data: {
+    productId: string;
+    rating: number;
+    title?: string;
+    comment: string;
+    images?: string[];
+  }): Promise<Review> => api.post('/reviews', data),
+  updateReview: (
+    reviewId: string,
+    data: {
+      rating?: number;
+      title?: string;
+      comment?: string;
+      images?: string[];
+    }
+  ): Promise<Review> => api.put(`/reviews/${reviewId}`, data),
+  deleteReview: (reviewId: string): Promise<{ message: string }> =>
+    api.delete(`/reviews/${reviewId}`),
+  markHelpful: (reviewId: string): Promise<{ helpful: number }> =>
+    api.post(`/reviews/${reviewId}/helpful`),
+};
+
+// Newsletter API
+export const newsletterAPI = {
+  subscribe: (email: string): Promise<{ message: string; email: string }> =>
+    api.post('/newsletter/subscribe', { email }),
+  unsubscribe: (email: string): Promise<{ message: string; email: string }> =>
+    api.post('/newsletter/unsubscribe', { email }),
 };
 
 // Admin API

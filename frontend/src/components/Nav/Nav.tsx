@@ -10,7 +10,9 @@ interface NavProps {
 export function Nav({ isMobile = false }: NavProps) {
   const location = useLocation();
 
-  const mainCategories = categoriesData.filter((cat) => !cat.parentId);
+  const mainCategories = categoriesData.filter(
+    (cat) => !cat.parentId && cat.slug !== 'mens'
+  );
 
   return (
     <ul className={clsx(styles.nav, isMobile && styles.mobile)}>
@@ -39,18 +41,6 @@ export function Nav({ isMobile = false }: NavProps) {
           </Link>
         </li>
       ))}
-      <li>
-        <Link
-          to="/collections"
-          className={clsx(
-            styles.link,
-            location.pathname.startsWith('/collections') && styles.active
-          )}
-        >
-          Collections
-        </Link>
-      </li>
     </ul>
   );
 }
-

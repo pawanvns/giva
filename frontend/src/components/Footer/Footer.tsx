@@ -1,7 +1,14 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { newsletterAPI, ApiError } from '@/lib/api';
+import { useToast } from '@/features/toast';
 import styles from './Footer.module.css';
 
 export function Footer() {
+  const [email, setEmail] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { showToast } = useToast();
+
   return (
     <footer className={styles.footer} role="contentinfo">
       <div className="container">
@@ -90,15 +97,47 @@ export function Footer() {
             <p className={styles.newsletterText}>
               Subscribe to get updates on new collections and exclusive offers.
             </p>
-            <form className={styles.newsletterForm}>
+            <form
+              className={styles.newsletterForm}
+              onSubmit={async (e) => {
+                e.preventDefault();
+                if (!email.trim()) {
+                  showToast('Please enter your email address', 'error');
+                  return;
+                }
+
+                setIsSubmitting(true);
+                try {
+                  await newsletterAPI.subscribe(email);
+                  showToast('Successfully subscribed to newsletter!', 'success');
+                  setEmail('');
+                } catch (error) {
+                  const apiError = error as ApiError;
+                  showToast(
+                    apiError.message || 'Failed to subscribe. Please try again.',
+                    'error'
+                  );
+                } finally {
+                  setIsSubmitting(false);
+                }
+              }}
+            >
               <input
                 type="email"
                 placeholder="Enter your email"
                 className={styles.newsletterInput}
                 aria-label="Email address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                disabled={isSubmitting}
               />
-              <button type="submit" className={styles.newsletterButton}>
-                Subscribe
+              <button
+                type="submit"
+                className={styles.newsletterButton}
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'Subscribing...' : 'Subscribe'}
               </button>
             </form>
           </div>

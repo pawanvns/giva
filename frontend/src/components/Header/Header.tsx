@@ -68,7 +68,11 @@ export function Header() {
 
               {/* Logo */}
               <Link to="/" className={styles.logo}>
-                <h1>Aurora Jewel Co.</h1>
+                <img 
+                  src="/images/logo.png" 
+                  alt="Giva" 
+                  className={styles.logoImage}
+                />
               </Link>
 
               {/* Desktop Navigation */}

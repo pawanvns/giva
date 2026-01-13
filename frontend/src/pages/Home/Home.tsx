@@ -1,14 +1,21 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Carousel } from '@/components/Carousel';
 import { ProductCard } from '@/components/ProductCard';
+import { CategoryCarousel } from '@/components/CategoryCarousel';
 import { bannersData } from '@/data/banners';
 import { categoriesData } from '@/data/categories';
 import { collectionsData } from '@/data/collections';
 import { productsData } from '@/data/products';
+import { newsletterAPI, ApiError } from '@/lib/api';
+import { useToast } from '@/features/toast';
 import styles from './Home.module.css';
 
 export function Home() {
-  const mainCategories = categoriesData.filter((cat) => !cat.parentId);
+  const [email, setEmail] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { showToast } = useToast();
+  const mainCategories = categoriesData?.filter((cat) => !cat.parentId) || [];
   const trendingProducts = productsData
     .filter((p) => p.badges?.includes('trending'))
     .slice(0, 8);
@@ -59,37 +66,7 @@ export function Home() {
       {/* Shop by Category */}
       <section className={styles.section}>
         <div className="container">
-          <h2 className={styles.sectionTitle}>Shop by Category</h2>
-          <div className={styles.categoryGrid}>
-            {mainCategories.map((category) => (
-              <Link
-                key={category.id}
-                to={`/category/${category.slug}`}
-                className={styles.categoryCard}
-              >
-                <div className={styles.categoryImage}>
-                  <img
-                    src={category.image || '/images/placeholder.svg'}
-                    alt={category.name}
-                    loading="lazy"
-                    key={category.image} // Force re-render if image changes
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      console.error('Failed to load category image:', category.image, 'for', category.name);
-                      console.error('Current src:', target.src);
-                      if (!target.src.includes('placeholder')) {
-                        target.src = '/images/placeholder.svg';
-                      }
-                    }}
-                    onLoad={() => {
-                      console.log('✓ Category image loaded:', category.image, 'for', category.name);
-                    }}
-                  />
-                </div>
-                <h3 className={styles.categoryName}>{category.name}</h3>
-              </Link>
-            ))}
-          </div>
+          <CategoryCarousel categories={mainCategories} />
         </div>
       </section>
 
@@ -191,15 +168,47 @@ export function Home() {
           <p className={styles.newsletterText}>
             Get updates on new collections and exclusive offers
           </p>
-          <form className={styles.newsletterForm}>
+          <form
+            className={styles.newsletterForm}
+            onSubmit={async (e) => {
+              e.preventDefault();
+              if (!email.trim()) {
+                showToast('Please enter your email address', 'error');
+                return;
+              }
+
+              setIsSubmitting(true);
+              try {
+                await newsletterAPI.subscribe(email);
+                showToast('Successfully subscribed to newsletter!', 'success');
+                setEmail('');
+              } catch (error) {
+                const apiError = error as ApiError;
+                showToast(
+                  apiError.message || 'Failed to subscribe. Please try again.',
+                  'error'
+                );
+              } finally {
+                setIsSubmitting(false);
+              }
+            }}
+          >
             <input
               type="email"
               placeholder="Enter your email"
               className={styles.newsletterInput}
               aria-label="Email address"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              disabled={isSubmitting}
             />
-            <button type="submit" className={styles.newsletterButton}>
-              Subscribe
+            <button
+              type="submit"
+              className={styles.newsletterButton}
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? 'Subscribing...' : 'Subscribe'}
             </button>
           </form>
         </div>

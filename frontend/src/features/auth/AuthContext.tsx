@@ -18,6 +18,21 @@ export interface User {
     pincode: string;
     isDefault: boolean;
   }>;
+  preferences?: {
+    notifications?: {
+      email?: boolean;
+      sms?: boolean;
+      orderUpdates?: boolean;
+      promotions?: boolean;
+      newsletters?: boolean;
+    };
+    privacy?: {
+      profileVisibility?: 'public' | 'private';
+      showEmail?: boolean;
+      showPhone?: boolean;
+      dataSharing?: boolean;
+    };
+  };
 }
 
 interface AuthState {

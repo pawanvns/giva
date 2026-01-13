@@ -136,9 +136,56 @@ export function AdminProducts() {
   const handleSave = async () => {
     if (!editingProduct) return;
 
+    // Validate required fields
+    if (!formData.title || !formData.title.trim()) {
+      showToast('Title is required', 'error');
+      return;
+    }
+    if (!formData.slug || !formData.slug.trim()) {
+      showToast('Slug is required', 'error');
+      return;
+    }
+    if (!formData.description || !formData.description.trim()) {
+      showToast('Description is required', 'error');
+      return;
+    }
+    if (!formData.category || !formData.category.trim()) {
+      showToast('Category is required', 'error');
+      return;
+    }
+    if (!formData.price || formData.price <= 0) {
+      showToast('Price must be greater than 0', 'error');
+      return;
+    }
+    if (formData.stock < 0) {
+      showToast('Stock cannot be negative', 'error');
+      return;
+    }
+    if (!formData.images || formData.images.length === 0) {
+      showToast('At least one image is required', 'error');
+      return;
+    }
+
     setIsSaving(true);
     try {
-      await adminAPI.updateProduct(editingProduct._id, formData);
+      // Clean up the data before sending
+      const productData = {
+        ...formData,
+        title: formData.title.trim(),
+        slug: formData.slug.trim(),
+        description: formData.description.trim(),
+        category: formData.category.trim(),
+        subtitle: formData.subtitle?.trim() || '',
+        price: Number(formData.price),
+        mrp: Number(formData.mrp) || 0,
+        discountPercent: Number(formData.discountPercent) || 0,
+        stock: Number(formData.stock) || 0,
+        images: formData.images.filter(img => img.trim()),
+        collections: formData.collections.filter(c => c.trim()),
+        badges: formData.badges.filter(b => b.trim()),
+      };
+      
+      await adminAPI.updateProduct(editingProduct._id, productData);
       showToast('Product updated successfully', 'success');
       setIsModalOpen(false);
       setEditingProduct(null);
@@ -190,9 +237,56 @@ export function AdminProducts() {
   };
 
   const handleCreate = async () => {
+    // Validate required fields
+    if (!formData.title || !formData.title.trim()) {
+      showToast('Title is required', 'error');
+      return;
+    }
+    if (!formData.slug || !formData.slug.trim()) {
+      showToast('Slug is required', 'error');
+      return;
+    }
+    if (!formData.description || !formData.description.trim()) {
+      showToast('Description is required', 'error');
+      return;
+    }
+    if (!formData.category || !formData.category.trim()) {
+      showToast('Category is required', 'error');
+      return;
+    }
+    if (!formData.price || formData.price <= 0) {
+      showToast('Price must be greater than 0', 'error');
+      return;
+    }
+    if (formData.stock < 0) {
+      showToast('Stock cannot be negative', 'error');
+      return;
+    }
+    if (!formData.images || formData.images.length === 0) {
+      showToast('At least one image is required', 'error');
+      return;
+    }
+
     setIsSaving(true);
     try {
-      await adminAPI.createProduct(formData);
+      // Clean up the data before sending
+      const productData = {
+        ...formData,
+        title: formData.title.trim(),
+        slug: formData.slug.trim(),
+        description: formData.description.trim(),
+        category: formData.category.trim(),
+        subtitle: formData.subtitle?.trim() || '',
+        price: Number(formData.price),
+        mrp: Number(formData.mrp) || 0,
+        discountPercent: Number(formData.discountPercent) || 0,
+        stock: Number(formData.stock) || 0,
+        images: formData.images.filter(img => img.trim()),
+        collections: formData.collections.filter(c => c.trim()),
+        badges: formData.badges.filter(b => b.trim()),
+      };
+      
+      await adminAPI.createProduct(productData);
       showToast('Product created successfully', 'success');
       setIsModalOpen(false);
       loadProducts();

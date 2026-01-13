@@ -45,6 +45,27 @@ export function Account() {
   const [editingAddressId, setEditingAddressId] = useState<string | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [ordersLoading, setOrdersLoading] = useState(false);
+  const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
+  const [passwordForm, setPasswordForm] = useState({
+    currentPassword: '',
+    newPassword: '',
+    confirmPassword: '',
+  });
+  const [isNotificationsModalOpen, setIsNotificationsModalOpen] = useState(false);
+  const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
+  const [notificationPrefs, setNotificationPrefs] = useState({
+    email: true,
+    sms: false,
+    orderUpdates: true,
+    promotions: true,
+    newsletters: true,
+  });
+  const [privacyPrefs, setPrivacyPrefs] = useState({
+    profileVisibility: 'private' as 'public' | 'private',
+    showEmail: false,
+    showPhone: false,
+    dataSharing: false,
+  });
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -60,6 +81,27 @@ export function Account() {
         phone: user.phone || '',
       });
       setAddresses(user.addresses || []);
+      
+      // Load preferences
+      if (user.preferences) {
+        if (user.preferences.notifications) {
+          setNotificationPrefs({
+            email: user.preferences.notifications.email ?? true,
+            sms: user.preferences.notifications.sms ?? false,
+            orderUpdates: user.preferences.notifications.orderUpdates ?? true,
+            promotions: user.preferences.notifications.promotions ?? true,
+            newsletters: user.preferences.notifications.newsletters ?? true,
+          });
+        }
+        if (user.preferences.privacy) {
+          setPrivacyPrefs({
+            profileVisibility: user.preferences.privacy.profileVisibility || 'private',
+            showEmail: user.preferences.privacy.showEmail ?? false,
+            showPhone: user.preferences.privacy.showPhone ?? false,
+            dataSharing: user.preferences.privacy.dataSharing ?? false,
+          });
+        }
+      }
     }
   }, [user, isAuthenticated, navigate, showToast]);
 
@@ -179,6 +221,112 @@ export function Account() {
     } catch (error) {
       const apiError = error as ApiError;
       showToast(apiError.message || 'Failed to update address', 'error');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // Validation
+    if (!passwordForm.currentPassword) {
+      showToast('Current password is required', 'error');
+      return;
+    }
+    if (!passwordForm.newPassword) {
+      showToast('New password is required', 'error');
+      return;
+    }
+    if (passwordForm.newPassword.length < 6) {
+      showToast('New password must be at least 6 characters', 'error');
+      return;
+    }
+    if (passwordForm.newPassword !== passwordForm.confirmPassword) {
+      showToast('New passwords do not match', 'error');
+      return;
+    }
+    if (passwordForm.currentPassword === passwordForm.newPassword) {
+      showToast('New password must be different from current password', 'error');
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const response = await authAPI.updateProfile({
+        password: passwordForm.newPassword,
+        currentPassword: passwordForm.currentPassword,
+      });
+      
+      // Update token and user if provided
+      if (response.token) {
+        localStorage.setItem('token', response.token);
+        const { token, ...userData } = response;
+        updateUser(userData as any);
+      }
+      
+      showToast('Password changed successfully!', 'success');
+      setIsPasswordModalOpen(false);
+      setPasswordForm({
+        currentPassword: '',
+        newPassword: '',
+        confirmPassword: '',
+      });
+    } catch (error) {
+      const apiError = error as ApiError;
+      showToast(apiError.message || 'Failed to change password', 'error');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleSaveNotifications = async () => {
+    setIsLoading(true);
+    try {
+      const response = await authAPI.updateProfile({
+        preferences: {
+          notifications: notificationPrefs,
+        },
+      });
+      
+      if (response.token) {
+        localStorage.setItem('token', response.token);
+        const { token, ...userData } = response;
+        updateUser(userData as any);
+      }
+      
+      showToast('Notification preferences updated successfully!', 'success');
+      setIsNotificationsModalOpen(false);
+      await refreshUser();
+    } catch (error) {
+      const apiError = error as ApiError;
+      showToast(apiError.message || 'Failed to update notification preferences', 'error');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleSavePrivacy = async () => {
+    setIsLoading(true);
+    try {
+      const response = await authAPI.updateProfile({
+        preferences: {
+          privacy: privacyPrefs,
+        },
+      });
+      
+      if (response.token) {
+        localStorage.setItem('token', response.token);
+        const { token, ...userData } = response;
+        updateUser(userData as any);
+      }
+      
+      showToast('Privacy settings updated successfully!', 'success');
+      setIsPrivacyModalOpen(false);
+      await refreshUser();
+    } catch (error) {
+      const apiError = error as ApiError;
+      showToast(apiError.message || 'Failed to update privacy settings', 'error');
     } finally {
       setIsLoading(false);
     }
@@ -619,12 +767,18 @@ export function Account() {
                                 )}
                               </div>
                               <div className={styles.itemDetails}>
-                                <Link
-                                  to={`/product/${item.product.slug}`}
-                                  className={styles.itemTitle}
-                                >
-                                  {item.product.title}
-                                </Link>
+                                {item.product.slug ? (
+                                  <Link
+                                    to={`/product/${item.product.slug}`}
+                                    className={styles.itemTitle}
+                                  >
+                                    {item.product.title}
+                                  </Link>
+                                ) : (
+                                  <span className={styles.itemTitle}>
+                                    {item.product.title}
+                                  </span>
+                                )}
                                 <p className={styles.itemMeta}>
                                   Quantity: {item.quantity} × {formatCurrency(item.price)}
                                 </p>
@@ -701,7 +855,12 @@ export function Account() {
                       <h3>Change Password</h3>
                       <p>Update your account password</p>
                     </div>
-                    <button className={styles.settingBtn}>Change Password</button>
+                    <button 
+                      className={styles.settingBtn}
+                      onClick={() => setIsPasswordModalOpen(true)}
+                    >
+                      Change Password
+                    </button>
                   </div>
 
                   <div className={styles.settingItem}>
@@ -709,7 +868,18 @@ export function Account() {
                       <h3>Notifications</h3>
                       <p>Manage your notification preferences</p>
                     </div>
-                    <button className={styles.settingBtn}>Manage</button>
+                    <button 
+                      type="button"
+                      className={styles.settingBtn}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        console.log('Notifications button clicked');
+                        setIsNotificationsModalOpen(true);
+                      }}
+                    >
+                      Manage
+                    </button>
                   </div>
 
                   <div className={styles.settingItem}>
@@ -717,7 +887,18 @@ export function Account() {
                       <h3>Privacy</h3>
                       <p>Control your privacy settings</p>
                     </div>
-                    <button className={styles.settingBtn}>Manage</button>
+                    <button 
+                      type="button"
+                      className={styles.settingBtn}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        console.log('Privacy button clicked');
+                        setIsPrivacyModalOpen(true);
+                      }}
+                    >
+                      Manage
+                    </button>
                   </div>
 
                   <div className={`${styles.settingItem} ${styles.dangerZone}`}>
@@ -742,6 +923,322 @@ export function Account() {
           </div>
         </div>
       </div>
+
+      {/* Change Password Modal */}
+      {isPasswordModalOpen && (
+        <div className={styles.modalOverlay} onClick={() => setIsPasswordModalOpen(false)}>
+          <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalHeader}>
+              <h3>Change Password</h3>
+              <button
+                className={styles.closeBtn}
+                onClick={() => {
+                  setIsPasswordModalOpen(false);
+                  setPasswordForm({
+                    currentPassword: '',
+                    newPassword: '',
+                    confirmPassword: '',
+                  });
+                }}
+              >
+                ×
+              </button>
+            </div>
+
+            <form onSubmit={handleChangePassword} className={styles.passwordForm}>
+              <div className={styles.formGroup}>
+                <label htmlFor="currentPassword">Current Password *</label>
+                <input
+                  type="password"
+                  id="currentPassword"
+                  value={passwordForm.currentPassword}
+                  onChange={(e) =>
+                    setPasswordForm({ ...passwordForm, currentPassword: e.target.value })
+                  }
+                  required
+                  placeholder="Enter your current password"
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label htmlFor="newPassword">New Password *</label>
+                <input
+                  type="password"
+                  id="newPassword"
+                  value={passwordForm.newPassword}
+                  onChange={(e) =>
+                    setPasswordForm({ ...passwordForm, newPassword: e.target.value })
+                  }
+                  required
+                  minLength={6}
+                  placeholder="Enter new password (min 6 characters)"
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label htmlFor="confirmPassword">Confirm New Password *</label>
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  value={passwordForm.confirmPassword}
+                  onChange={(e) =>
+                    setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })
+                  }
+                  required
+                  minLength={6}
+                  placeholder="Confirm new password"
+                />
+              </div>
+
+              <div className={styles.modalFooter}>
+                <button
+                  type="button"
+                  className={styles.cancelBtn}
+                  onClick={() => {
+                    setIsPasswordModalOpen(false);
+                    setPasswordForm({
+                      currentPassword: '',
+                      newPassword: '',
+                      confirmPassword: '',
+                    });
+                  }}
+                  disabled={isLoading}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className={styles.saveBtn}
+                  disabled={isLoading}
+                >
+                  {isLoading ? 'Changing...' : 'Change Password'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Notifications Modal */}
+      {isNotificationsModalOpen && (
+        <div className={styles.modalOverlay} onClick={() => setIsNotificationsModalOpen(false)}>
+          <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalHeader}>
+              <h3>Notification Preferences</h3>
+              <button
+                className={styles.closeBtn}
+                onClick={() => setIsNotificationsModalOpen(false)}
+              >
+                ×
+              </button>
+            </div>
+
+            <div className={styles.preferencesForm}>
+              <div className={styles.preferenceSection}>
+                <h4>Communication Channels</h4>
+                <div className={styles.preferenceItem}>
+                  <label className={styles.checkboxLabel}>
+                    <input
+                      type="checkbox"
+                      checked={notificationPrefs.email}
+                      onChange={(e) =>
+                        setNotificationPrefs({ ...notificationPrefs, email: e.target.checked })
+                      }
+                    />
+                    <span>Email Notifications</span>
+                  </label>
+                  <p className={styles.preferenceDesc}>Receive notifications via email</p>
+                </div>
+                <div className={styles.preferenceItem}>
+                  <label className={styles.checkboxLabel}>
+                    <input
+                      type="checkbox"
+                      checked={notificationPrefs.sms}
+                      onChange={(e) =>
+                        setNotificationPrefs({ ...notificationPrefs, sms: e.target.checked })
+                      }
+                    />
+                    <span>SMS Notifications</span>
+                  </label>
+                  <p className={styles.preferenceDesc}>Receive notifications via SMS</p>
+                </div>
+              </div>
+
+              <div className={styles.preferenceSection}>
+                <h4>Notification Types</h4>
+                <div className={styles.preferenceItem}>
+                  <label className={styles.checkboxLabel}>
+                    <input
+                      type="checkbox"
+                      checked={notificationPrefs.orderUpdates}
+                      onChange={(e) =>
+                        setNotificationPrefs({ ...notificationPrefs, orderUpdates: e.target.checked })
+                      }
+                    />
+                    <span>Order Updates</span>
+                  </label>
+                  <p className={styles.preferenceDesc}>Get notified about order status changes</p>
+                </div>
+                <div className={styles.preferenceItem}>
+                  <label className={styles.checkboxLabel}>
+                    <input
+                      type="checkbox"
+                      checked={notificationPrefs.promotions}
+                      onChange={(e) =>
+                        setNotificationPrefs({ ...notificationPrefs, promotions: e.target.checked })
+                      }
+                    />
+                    <span>Promotions & Offers</span>
+                  </label>
+                  <p className={styles.preferenceDesc}>Receive special offers and promotions</p>
+                </div>
+                <div className={styles.preferenceItem}>
+                  <label className={styles.checkboxLabel}>
+                    <input
+                      type="checkbox"
+                      checked={notificationPrefs.newsletters}
+                      onChange={(e) =>
+                        setNotificationPrefs({ ...notificationPrefs, newsletters: e.target.checked })
+                      }
+                    />
+                    <span>Newsletters</span>
+                  </label>
+                  <p className={styles.preferenceDesc}>Receive our monthly newsletter</p>
+                </div>
+              </div>
+
+              <div className={styles.modalFooter}>
+                <button
+                  type="button"
+                  className={styles.cancelBtn}
+                  onClick={() => setIsNotificationsModalOpen(false)}
+                  disabled={isLoading}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  className={styles.saveBtn}
+                  onClick={handleSaveNotifications}
+                  disabled={isLoading}
+                >
+                  {isLoading ? 'Saving...' : 'Save Preferences'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Privacy Modal */}
+      {isPrivacyModalOpen && (
+        <div className={styles.modalOverlay} onClick={() => setIsPrivacyModalOpen(false)}>
+          <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalHeader}>
+              <h3>Privacy Settings</h3>
+              <button
+                className={styles.closeBtn}
+                onClick={() => setIsPrivacyModalOpen(false)}
+              >
+                ×
+              </button>
+            </div>
+
+            <div className={styles.preferencesForm}>
+              <div className={styles.preferenceSection}>
+                <h4>Profile Visibility</h4>
+                <div className={styles.preferenceItem}>
+                  <label>Profile Visibility</label>
+                  <select
+                    value={privacyPrefs.profileVisibility}
+                    onChange={(e) =>
+                      setPrivacyPrefs({
+                        ...privacyPrefs,
+                        profileVisibility: e.target.value as 'public' | 'private',
+                      })
+                    }
+                    className={styles.selectInput}
+                  >
+                    <option value="private">Private</option>
+                    <option value="public">Public</option>
+                  </select>
+                  <p className={styles.preferenceDesc}>
+                    Control who can see your profile information
+                  </p>
+                </div>
+              </div>
+
+              <div className={styles.preferenceSection}>
+                <h4>Contact Information</h4>
+                <div className={styles.preferenceItem}>
+                  <label className={styles.checkboxLabel}>
+                    <input
+                      type="checkbox"
+                      checked={privacyPrefs.showEmail}
+                      onChange={(e) =>
+                        setPrivacyPrefs({ ...privacyPrefs, showEmail: e.target.checked })
+                      }
+                    />
+                    <span>Show Email Address</span>
+                  </label>
+                  <p className={styles.preferenceDesc}>Allow others to see your email address</p>
+                </div>
+                <div className={styles.preferenceItem}>
+                  <label className={styles.checkboxLabel}>
+                    <input
+                      type="checkbox"
+                      checked={privacyPrefs.showPhone}
+                      onChange={(e) =>
+                        setPrivacyPrefs({ ...privacyPrefs, showPhone: e.target.checked })
+                      }
+                    />
+                    <span>Show Phone Number</span>
+                  </label>
+                  <p className={styles.preferenceDesc}>Allow others to see your phone number</p>
+                </div>
+              </div>
+
+              <div className={styles.preferenceSection}>
+                <h4>Data & Analytics</h4>
+                <div className={styles.preferenceItem}>
+                  <label className={styles.checkboxLabel}>
+                    <input
+                      type="checkbox"
+                      checked={privacyPrefs.dataSharing}
+                      onChange={(e) =>
+                        setPrivacyPrefs({ ...privacyPrefs, dataSharing: e.target.checked })
+                      }
+                    />
+                    <span>Allow Data Sharing</span>
+                  </label>
+                  <p className={styles.preferenceDesc}>
+                    Allow us to use your data for analytics and improvements
+                  </p>
+                </div>
+              </div>
+
+              <div className={styles.modalFooter}>
+                <button
+                  type="button"
+                  className={styles.cancelBtn}
+                  onClick={() => setIsPrivacyModalOpen(false)}
+                  disabled={isLoading}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  className={styles.saveBtn}
+                  onClick={handleSavePrivacy}
+                  disabled={isLoading}
+                >
+                  {isLoading ? 'Saving...' : 'Save Settings'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

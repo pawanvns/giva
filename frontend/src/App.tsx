@@ -7,6 +7,7 @@ import { CartProvider } from '@/features/cart';
 import { WishlistProvider } from '@/features/wishlist';
 import { ToastProvider } from '@/features/toast';
 import { AuthProvider } from '@/features/auth';
+import { RecentlyViewedProvider } from '@/features/recentlyViewed';
 import {
   Home,
   Product,
@@ -30,6 +31,7 @@ import {
   Account,
 } from './routes';
 import { OrderTracking } from './pages/OrderTracking';
+import { OrderDetail } from './pages/OrderDetail';
 import {
   AdminLogin,
   AdminLayout,
@@ -48,7 +50,8 @@ function App() {
         <AuthProvider>
           <CartProvider>
             <WishlistProvider>
-              <div className={styles.app}>
+              <RecentlyViewedProvider>
+                <div className={styles.app}>
               <Header />
               <main className={styles.main}>
                 <Suspense
@@ -90,6 +93,7 @@ function App() {
                     <Route path="/wishlist" element={<Wishlist />} />
                     <Route path="/order-success" element={<OrderSuccess />} />
                     <Route path="/order-tracking" element={<OrderTracking />} />
+                    <Route path="/order/:id" element={<OrderDetail />} />
                     <Route path="/faq" element={<FAQ />} />
                     <Route path="/about" element={<About />} />
                     <Route path="/contact" element={<Contact />} />
@@ -109,7 +113,8 @@ function App() {
               </main>
               <Footer />
               <ToastContainer />
-            </div>
+              </div>
+              </RecentlyViewedProvider>
             </WishlistProvider>
           </CartProvider>
         </AuthProvider>

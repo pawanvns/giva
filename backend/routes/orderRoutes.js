@@ -4,11 +4,12 @@ import {
   getOrderById,
   getMyOrders,
 } from '../controllers/orderController.js';
-import { protect } from '../middleware/authMiddleware.js';
+import { protect, optionalAuth } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
-router.route('/').post(protect, createOrder);
+// Allow guest checkout - optional authentication
+router.route('/').post(optionalAuth, createOrder);
 router.route('/myorders').get(protect, getMyOrders);
 router.route('/:id').get(protect, getOrderById);
 

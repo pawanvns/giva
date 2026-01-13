@@ -14,6 +14,8 @@ import orderRoutes from './routes/orderRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 import faqRoutes from './routes/faqRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
+import reviewRoutes from './routes/reviewRoutes.js';
+import newsletterRoutes from './routes/newsletterRoutes.js';
 
 // Load environment variables
 dotenv.config();
@@ -51,6 +53,8 @@ app.use('/api/orders', orderRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/faqs', faqRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/reviews', reviewRoutes);
+app.use('/api/newsletter', newsletterRoutes);
 
 // Error handling middleware (must be last)
 app.use(errorHandler);

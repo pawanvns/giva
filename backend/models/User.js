@@ -42,6 +42,49 @@ const userSchema = new mongoose.Schema(
       enum: ['user', 'admin'],
       default: 'user',
     },
+    preferences: {
+      notifications: {
+        email: {
+          type: Boolean,
+          default: true,
+        },
+        sms: {
+          type: Boolean,
+          default: false,
+        },
+        orderUpdates: {
+          type: Boolean,
+          default: true,
+        },
+        promotions: {
+          type: Boolean,
+          default: true,
+        },
+        newsletters: {
+          type: Boolean,
+          default: true,
+        },
+      },
+      privacy: {
+        profileVisibility: {
+          type: String,
+          enum: ['public', 'private'],
+          default: 'private',
+        },
+        showEmail: {
+          type: Boolean,
+          default: false,
+        },
+        showPhone: {
+          type: Boolean,
+          default: false,
+        },
+        dataSharing: {
+          type: Boolean,
+          default: false,
+        },
+      },
+    },
   },
   {
     timestamps: true,

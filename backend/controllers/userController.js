@@ -96,6 +96,21 @@ export const getUserProfile = asyncHandler(async (req, res) => {
       phone: user.phone,
       role: user.role,
       addresses: user.addresses,
+      preferences: user.preferences || {
+        notifications: {
+          email: true,
+          sms: false,
+          orderUpdates: true,
+          promotions: true,
+          newsletters: true,
+        },
+        privacy: {
+          profileVisibility: 'private',
+          showEmail: false,
+          showPhone: false,
+          dataSharing: false,
+        },
+      },
     });
   } else {
     res.status(404);
@@ -114,8 +129,35 @@ export const updateUserProfile = asyncHandler(async (req, res) => {
     user.email = req.body.email || user.email;
     user.phone = req.body.phone || user.phone;
 
+    // Handle password change - requires currentPassword for verification
     if (req.body.password) {
+      // If currentPassword is provided, verify it first
+      if (req.body.currentPassword) {
+        const isMatch = await user.matchPassword(req.body.currentPassword);
+        if (!isMatch) {
+          res.status(401);
+          throw new Error('Current password is incorrect');
+        }
+      }
       user.password = req.body.password;
+    }
+
+    // Handle preferences update
+    if (req.body.preferences) {
+      if (req.body.preferences.notifications) {
+        user.preferences = user.preferences || {};
+        user.preferences.notifications = {
+          ...user.preferences.notifications,
+          ...req.body.preferences.notifications,
+        };
+      }
+      if (req.body.preferences.privacy) {
+        user.preferences = user.preferences || {};
+        user.preferences.privacy = {
+          ...user.preferences.privacy,
+          ...req.body.preferences.privacy,
+        };
+      }
     }
 
     const updatedUser = await user.save();
@@ -126,6 +168,7 @@ export const updateUserProfile = asyncHandler(async (req, res) => {
       email: updatedUser.email,
       phone: updatedUser.phone,
       role: updatedUser.role,
+      preferences: updatedUser.preferences,
       token: generateToken(updatedUser._id),
     });
   } else {

@@ -60,10 +60,24 @@ export const getOrderById = asyncHandler(async (req, res) => {
   }
 
   // Check if order belongs to user
-  if (order.user._id.toString() !== req.user._id.toString()) {
-    res.status(403);
-    throw new Error('Not authorized to view this order');
+  // If order has a user, verify it matches the authenticated user
+  if (order.user) {
+    if (!req.user) {
+      res.status(401);
+      throw new Error('Not authorized to view this order');
+    }
+    // Compare user IDs - handle both ObjectId and string comparison
+    const orderUserId = order.user._id ? order.user._id.toString() : order.user.toString();
+    const reqUserId = req.user._id ? req.user._id.toString() : req.user.toString();
+    
+    if (orderUserId !== reqUserId) {
+      res.status(403);
+      throw new Error('Not authorized to view this order');
+    }
   }
+  
+  // If order has no user (guest checkout), allow access if user is authenticated
+  // For guest orders, we might want to add email/phone verification in the future
 
   res.json(order);
 });
@@ -101,29 +115,36 @@ export const getMyOrders = asyncHandler(async (req, res) => {
 
     console.log(`Found ${orders.length} orders`);
 
-    // Process orders and filter out invalid items
-    const validOrders = orders
+    // Process orders and handle invalid items gracefully
+    const processedOrders = orders
       .map((order) => {
-        // Filter out order items with null or missing products
-        const validItems = (order.orderItems || []).filter((item) => {
-          return item.product && item.product !== null && typeof item.product === 'object';
+        // Process order items - keep valid ones, but don't filter out entire order
+        const processedItems = (order.orderItems || []).map((item) => {
+          // If product didn't populate or is null, create a fallback
+          if (!item.product || item.product === null || typeof item.product !== 'object') {
+            return {
+              ...item,
+              product: {
+                _id: item.product || 'unknown',
+                title: 'Product no longer available',
+                slug: '',
+                images: [],
+                price: item.price || 0,
+              },
+            };
+          }
+          return item;
         });
-
-        // Only return order if it has valid items
-        if (validItems.length === 0) {
-          return null;
-        }
 
         return {
           ...order,
-          orderItems: validItems,
+          orderItems: processedItems,
         };
-      })
-      .filter((order) => order !== null); // Remove null orders
+      });
 
-    console.log(`Returning ${validOrders.length} valid orders`);
+    console.log(`Returning ${processedOrders.length} processed orders`);
 
-    res.json(validOrders);
+    res.json(processedOrders);
   } catch (error) {
     console.error('Error in getMyOrders:', error);
     console.error('Error name:', error.name);

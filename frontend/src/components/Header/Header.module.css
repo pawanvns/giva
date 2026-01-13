@@ -49,13 +49,16 @@
 .logo {
   text-decoration: none;
   color: var(--color-text);
+  display: flex;
+  align-items: center;
+  height: 50px;
 }
 
-.logo h1 {
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-bold);
-  margin: 0;
-  color: var(--color-primary);
+.logoImage {
+  height: 100%;
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
 }
 
 .nav {
@@ -224,8 +227,12 @@
     display: block;
   }
 
-  .logo h1 {
-    font-size: var(--font-size-2xl);
+  .logo {
+    height: 60px;
+  }
+
+  .logoImage {
+    max-width: 250px;
   }
 }
 

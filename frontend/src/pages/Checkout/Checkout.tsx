@@ -85,6 +85,10 @@ export function Checkout() {
 
           // Fetch product from backend to get MongoDB _id
           const backendProduct = await productAPI.getProductBySlug(localProduct.slug);
+          
+          if (!backendProduct || !backendProduct._id) {
+            throw new Error(`Product not found in database: ${localProduct.slug}`);
+          }
 
           return {
             product: backendProduct._id, // MongoDB _id
@@ -105,6 +109,10 @@ export function Checkout() {
         shippingPrice: shipping,
         totalPrice: total,
       });
+
+      if (!order || !order._id) {
+        throw new Error('Order creation failed - no order ID returned');
+      }
 
       clearCart();
       showToast('Order placed successfully!', 'success');
